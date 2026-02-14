@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffc0cb 0%, #ffb6c1 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .card {
+            background: #f5f5f0;
+            border-radius: 30px;
+            padding: 60px 80px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 600px;
+            position: relative;
+        }
+
+        .cat {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .cat-face {
+            width: 120px;
+            height: 100px;
+            background: #f4a460;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .cat-ear {
+            width: 30px;
+            height: 35px;
+            background: #f4a460;
+            position: absolute;
+            top: -10px;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+
+        .cat-ear.left {
+            left: 15px;
+        }
+
+        .cat-ear.right {
+            right: 15px;
+        }
+
+        .cat-eyes {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .eye {
+            width: 12px;
+            height: 12px;
+            background: #000;
+            border-radius: 50%;
+        }
+
+        .nose {
+            width: 8px;
+            height: 8px;
+            background: #ff69b4;
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            clip-path: polygon(50% 70%, 0% 0%, 100% 0%);
+        }
+
+        .heart {
+            position: absolute;
+            top: -15px;
+            right: 15px;
+            color: #ff1493;
+            font-size: 40px;
+        }
+
+        h1 {
+            font-size: 36px;
+            color: #333;
+            margin: 30px 0 50px;
+            font-weight: bold;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            position: relative;
+            height: 80px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 18px 50px;
+            font-size: 24px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        #yesBtn {
+            background: #ff1493;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(255, 20, 147, 0.6);
+        }
+
+        #yesBtn:active {
+            transform: scale(0.95);
+        }
+
+        #noBtn {
+            background: #ddd;
+            color: #666;
+            position: absolute;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: none;
+        }
+
+        .note {
+            color: #888;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 20, 147, 0.95);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .celebration.active {
+            display: flex;
+        }
+
+        .celebration-content {
+            text-align: center;
+            color: white;
+        }
+
+        .celebration-content h2 {
+            font-size: 72px;
+            margin-bottom: 20px;
+            animation: bounce 1s infinite;
+        }
+
+        .celebration-content p {
+            font-size: 32px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hearts-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 30px;
+            animation: float 4s ease-in-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="cat">
+            <div class="cat-face">
+                <div class="cat-ear left"></div>
+                <div class="cat-ear right"></div>
+                <div class="cat-eyes">
+                    <div class="eye"></div>
+                    <div class="eye"></div>
+                </div>
+                <div class="nose"></div>
+            </div>
+            <div class="heart">💕</div>
+        </div>
+        
+        <h1>Shalini, will you be my valentine?</h1>
+        
+        <div class="buttons">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+        
+        <p class="note">"No" seems a bit shy 💜</p>
+    </div>
+
+    <div class="celebration" id="celebration">
+        <div class="celebration-content">
+            <h2>Yay! 🎉💕</h2>
+            <p>I knew you'd say yes! 😊</p>
+            <p style="font-size: 24px; margin-top: 20px;">Happy Valentine's Day! ❤️</p>
+        </div>
+    </div>
+
+    <div class="hearts-animation" id="heartsContainer"></div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const celebration = document.getElementById('celebration');
+        const heartsContainer = document.getElementById('heartsContainer');
+        
+        let noBtnClicks = 0;
+        
+        // Function to get random position within viewport
+        function getRandomPosition() {
+            const card = document.querySelector('.card');
+            const cardRect = card.getBoundingClientRect();
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+            
+            // Get viewport dimensions
+            const maxX = window.innerWidth - btnWidth - 20;
+            const maxY = window.innerHeight - btnHeight - 20;
+            
+            // Ensure button doesn't go outside viewport
+            let x = Math.random() * maxX;
+            let y = Math.random() * maxY;
+            
+            // Avoid overlapping with the card too much
+            while (
+                x > cardRect.left - btnWidth && 
+                x < cardRect.right &&
+                y > cardRect.top - btnHeight && 
+                y < cardRect.bottom
+            ) {
+                x = Math.random() * maxX;
+                y = Math.random() * maxY;
+            }
+            
+            return { x, y };
+        }
+
+        // Move button on hover
+        noBtn.addEventListener('mouseenter', () => {
+            const pos = getRandomPosition();
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = pos.x + 'px';
+            noBtn.style.top = pos.y + 'px';
+            noBtnClicks++;
+            
+            // Make Yes button bigger after a few attempts
+            if (noBtnClicks > 3) {
+                yesBtn.style.transform = 'scale(1.2)';
+            }
+            if (noBtnClicks > 6) {
+                yesBtn.style.transform = 'scale(1.4)';
+            }
+        });
+
+        // Also move on click attempt (for mobile)
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const pos = getRandomPosition();
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = pos.x + 'px';
+            noBtn.style.top = pos.y + 'px';
+        });
+
+        // Yes button action
+        yesBtn.addEventListener('click', () => {
+            celebration.classList.add('active');
+            createHearts();
+            
+            // Play success animation
+            setTimeout(() => {
+                celebration.classList.remove('active');
+            }, 5000);
+        });
+
+        // Create floating hearts
+        function createHearts() {
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart';
+                    heart.textContent = ['❤️', '💕', '💖', '💗', '💓'][Math.floor(Math.random() * 5)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    heart.style.animationDuration = (3 + Math.random() * 2) + 's';
+                    heartsContainer.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 6000);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
